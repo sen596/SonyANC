@@ -4,32 +4,46 @@ import SonyANCCore
 import SonyMDRProtocol
 
 private enum HeadphoneArtworkCache {
-    static let image: NSImage? = {
-        let candidateNames = ["wh1000xm4", "WH1000XM4 Background Removed"]
+    private static var cache: [String: NSImage] = [:]
+
+    static func image(for modelName: String) -> NSImage? {
+        let normalized = modelName.lowercased()
+        let resourceName = normalized.contains("xm5") ? "wh1000xm5" : "wh1000xm4"
+
+        if let cached = cache[resourceName] {
+            return cached
+        }
+
+        let candidateNames = resourceName == "wh1000xm5"
+            ? ["wh1000xm5", "wh1000xm4"]
+            : ["wh1000xm4", "WH1000XM4 Background Removed"]
+
         for name in candidateNames {
             if let path = Bundle.main.path(forResource: name, ofType: "png"),
                let img = NSImage(contentsOfFile: path) {
+                cache[resourceName] = img
                 return img
             }
             if let resURL = Bundle.main.url(forResource: name, withExtension: "png"),
                let img = NSImage(contentsOf: resURL) {
+                cache[resourceName] = img
                 return img
             }
         }
 
         #if DEBUG
-        let devPaths = [
-            "Resources/Assets/wh1000xm4.png",
-            "WH1000XM4 Background Removed.png"
-        ]
+        let devPaths = resourceName == "wh1000xm5"
+            ? ["Resources/Assets/wh1000xm5.png", "Resources/Assets/wh1000xm4.png"]
+            : ["Resources/Assets/wh1000xm4.png", "WH1000XM4 Background Removed.png"]
         for path in devPaths {
             if let img = NSImage(contentsOfFile: path) {
+                cache[resourceName] = img
                 return img
             }
         }
         #endif
         return nil
-    }()
+    }
 }
 
 struct ControlCenterView: View {
@@ -92,7 +106,7 @@ struct ControlCenterView: View {
                 .padding(.top, 4)
 
                 ZStack {
-                    if let image = HeadphoneArtworkCache.image {
+                    if let image = HeadphoneArtworkCache.image(for: controller.modelName) {
                         Image(nsImage: image)
                             .resizable()
                             .aspectRatio(contentMode: .fit)

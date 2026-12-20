@@ -74,9 +74,11 @@ cp "$BUILT_BINARY" "$APP_NAME/Contents/MacOS/SonyANC"
 chmod +x "$APP_NAME/Contents/MacOS/SonyANC"
 cp "$INFO_PLIST" "$APP_NAME/Contents/Info.plist"
 
-if [[ -f "$ASSET_PNG" ]]; then
-    cp "$ASSET_PNG" "$APP_NAME/Contents/Resources/wh1000xm4.png"
-fi
+for png in Resources/Assets/*.png; do
+    if [[ -f "$png" ]]; then
+        cp "$png" "$APP_NAME/Contents/Resources/"
+    fi
+done
 
 if [[ -f "$ICNS_PATH" ]]; then
     cp "$ICNS_PATH" "$APP_NAME/Contents/Resources/AppIcon.icns"
