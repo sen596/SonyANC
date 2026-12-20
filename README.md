@@ -32,6 +32,14 @@
 
 ---
 
+## 📸 Screenshots
+
+| Control Center | Equalizer & Settings | Menu Bar |
+| :---: | :---: | :---: |
+| ![SonyANC Control Center](docs/images/control-center.png) | ![SonyANC Equalizer & Settings](docs/images/equalizer.png) | ![SonyANC Menu Bar Popover](docs/images/menu-bar.png) |
+
+---
+
 ## ✨ Features
 
 - **Menu Bar Popover & Full Control Center** — Native SwiftUI + AppKit interface with Light & Dark Mode support and zero-lag controls.
