@@ -3,7 +3,7 @@ import SwiftUI
 
 /// Shared app metadata and external links for SonyANC.
 enum AppLinks {
-    static let repoURL = URL(string: "https://github.com/sen596/WH-1000XM4")!
+    static let repoURL = URL(string: "https://github.com/sen596/SonyANC")!
     static let kofiURL = URL(string: "https://ko-fi.com/sen_596")!
     static let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0.0"
 }
