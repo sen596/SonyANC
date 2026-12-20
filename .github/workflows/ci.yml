@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-build:
+    name: Build & Test (macOS 15)
+    runs-on: macos-15
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Check Swift Toolchain
+        run: swift --version
+
+      - name: Run Automated Protocol & Domain Unit Tests
+        run: make test
+
+      - name: Build & Package Universal Application Bundle
+        run: make package
+
+      - name: Validate Universal Mach-O Slices
+        run: |
+          lipo -info SonyANC.app/Contents/MacOS/SonyANC
+          lipo -info SonyANC.app/Contents/MacOS/SonyANC | grep -q "arm64"
+          lipo -info SonyANC.app/Contents/MacOS/SonyANC | grep -q "x86_64"
+
+      - name: Verify Code Signature
+        run: |
+          codesign -dv --verbose=4 SonyANC.app
+          codesign -v SonyANC.app
+
+      - name: Upload Build Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SonyANC-v1.0.0-macOS-Universal
+          path: |
+            SonyANC-v1.0.0-macOS-Universal.zip
+            SonyANC-v1.0.0-macOS-Universal.zip.sha256

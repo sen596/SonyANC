@@ -1,0 +1,17 @@
+.DS_Store
+**/.DS_Store
+.build/
+.swiftpm/
+build/
+*.dSYM/
+*.o
+/SonyANC.app/
+/SonyANC
+/SonyANC_arm64
+/SonyANC_x86_64
+/AppIcon.icns
+/AppIcon.iconset/
+telemetry.log
+scratch/
+*.zip
+*.sha256

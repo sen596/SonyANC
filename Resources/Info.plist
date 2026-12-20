@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleExecutable</key>
+  <string>SonyANC</string>
+  <key>CFBundleIdentifier</key>
+  <string>com.sonyanc.macOS</string>
+  <key>CFBundleName</key>
+  <string>SonyANC</string>
+  <key>CFBundleDisplayName</key>
+  <string>Sony Control Center</string>
+  <key>CFBundlePackageType</key>
+  <string>APPL</string>
+  <key>CFBundleShortVersionString</key>
+  <string>1.0.0</string>
+  <key>CFBundleVersion</key>
+  <string>100</string>
+  <key>CFBundleIconFile</key>
+  <string>AppIcon.icns</string>
+  <key>CFBundleIconName</key>
+  <string>AppIcon</string>
+  <key>LSMinimumSystemVersion</key>
+  <string>12.0</string>
+  <key>LSUIElement</key>
+  <true/>
+  <key>LSApplicationCategoryType</key>
+  <string>public.app-category.utilities</string>
+  <key>NSHighResolutionCapable</key>
+  <true/>
+  <key>NSHumanReadableCopyright</key>
+  <string>Copyright © 2026 Sen Turra (sen_596). Licensed under Apache 2.0.</string>
+  <key>NSBluetoothAlwaysUsageDescription</key>
+  <string>SonyANC communicates with your Sony WH-1000XM4 headphones via Bluetooth RFCOMM to manage Active Noise Cancellation, Equalizer, and hardware sensors.</string>
+</dict>
+</plist>
